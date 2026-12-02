@@ -3,30 +3,27 @@
 Antoine Olivier, independent researcher (ORCID 0009-0009-9710-3682).
 The work is done with AI assistants under the author's direction. The author is responsible for it; no AI system is an author.
 
-State as of 2026-11-22: 108 entries in 32 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
+State as of 2026-12-02: 111 entries in 36 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
 A DOI appears only once the deposit is public. *Deposit pending* means a deposit is in preparation.
 A row with no *Check* line has no verification recorded in the sources read.
 
 ## At a glance
 
-- 18 entries: accepted by a table or its maintainer
+- 10 entries: still leading or accepted by a table / maintainer (`3/15` Brouwer, `1/10` Cohn spherical, `3/3` Cohn stealthy, `2` OEIS, `1` TRICERATOPS fix)
 - 6 entries: better than the table, not yet listed
 - 54 entries: submitted to the table maintainers
-- 2 entries: posted publicly
-- 17 entries: since beaten
+- 3 entries: posted publicly (incl. TESS v2 Erratum `24745865` & CKZ Lean 4 v1 `24607138`)
+- 26 entries: since beaten (incl. `12/15` Brouwer, `9/10` Cohn spherical, `detmax-89` `222 < 226`)
 - 2 entries: found earlier by others
 - 3 entries: negative results and refuted claims
-- 6 entries: not published yet
+- 7 entries: preregistered or not published yet (incl. Gaia DR4 Day-0 `24745092`, locked 10:07:49 UTC)
 
 ## Accepted by a table or its maintainer
 
-- **Constant-weight codes**: Lower bound A(27,8,11) ≥ 2422, accepted in Brouwer's table of constant-weight codes (credit "Ol").
-  - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
-  - Links: [DOI](https://doi.org/10.5281/zenodo.23570165) · [Brouwer table](https://aeb.win.tue.nl/codes/Andw.html)
-- **Constant-weight codes** (6 entries): Lower bounds A(27,6,11) ≥ 19344, A(26,8,11) ≥ 2044, A(27,8,9) ≥ 1044, A(28,10,14) ≥ 817, A(30,10,11) ≥ 514 and A(32,10,9) ≥ 307, accepted in Brouwer's table.
+- **Constant-weight codes** (3 entries): Lower bounds A(27,6,11) ≥ 19344, A(30,10,11) ≥ 514 and A(32,10,9) ≥ 307, still credited "Ol" in Brouwer's table as of 2026-12-02 (out of 15 accepted in October 2026).
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
   - Links: [DOI](https://doi.org/10.5281/zenodo.23776838) · [Brouwer table](https://aeb.win.tue.nl/codes/Andw.html)
-- **Spherical codes** (5 entries): Five entries of the spherical-codes table, credited "Antoine Olivier, 2026": (11,82) 0.263018342364; (12,66) 0.214718112242; (12,92) 0.258276397340; (14,76) 0.189882980940; (14,80) 0.195566522972 (maximum cosine).
+- **Spherical codes** (1 entry): Entry (14,76) 0.189882980940 (maximum cosine) in the spherical-codes table, still credited "Antoine Olivier, 2026" as of 2026-12-02 (out of 10 accepted in October 2026).
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
   - Links: [DOI](https://doi.org/10.5281/zenodo.23776897) · [spherical-codes.org](https://spherical-codes.org/)
 - **OEIS**: Terms a(9) = 249696 and a(10) = 11498629 of A277203, approved by the OEIS editors on 2026-10-27.
@@ -75,15 +72,28 @@ A row with no *Check* line has no verification recorded in the sources read.
 
 - **Integer multiplication (κ)**: Pull request #214 re-running four verifiers of the integer-multiplication bounds project; it reports no new κ. Closed without merge on 2026-10-14.
   - Links: [GitHub PR](https://github.com/CrocSwap/integer-mult-bounds/pull/214)
-- **Variable stars**: Periods for five variables absent from VSX (lot 1).
-  - Three have no catalogued period or type (TIC 105616985, 243167163, 243167066; flagged variable from Gaia scatter by Maíz Apellániz et al. 2023; automated Green et al. 2023 ellipsoidal fit for TIC 243167066 (orbital period 4.385399 d, i.e. 2.193 d, slightly outside the adopted 2.30 ± 0.09 d (below its lower bound, 2.21 d))).
-  - Two were reported before: TIC 436556517 (0.44 d, Thiemann et al. 2021; automated fit at 2.2007 d, Green et al. 2023) and TIC 402964191 (scored by Green et al. 2023).
-  - Green et al. kept none of these three stars as an ellipsoidal candidate.
-  - A note for RNAAS is in preparation.
-  - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
-  - Links: [DOI](https://doi.org/10.5281/zenodo.23534347) · [VSX](https://vsx.aavso.org/) · [Green et al. 2023 (MNRAS 522, 29; table read on VizieR J/MNRAS/522/29)](https://doi.org/10.1093/mnras/stad915)
+- **Variable stars**: Periods for five variables absent from VSX (lot 1) — **v2 public erratum and audit log live on 2026-12-02** (`ERRATUM-2026-12-01.md` + `AUDIT_LOG.md`).
+  - (F1) Two of three periods (TIC 105616985, TIC 243167163) were already published in Boyle et al. (2026, TARS v2, `10.5281/zenodo.19917941`).
+  - (F2) Blind exact-period recovery is 8/27 (**30 %**), not 81 % (which used a non-blind scorer).
+  - (F3) TIC 436556517 uncertainties tightened 3.95× after fixing double `sqrt(chi2_r)` scaling.
+  - Check: internal adversarial audit + DeepSeek V4.1 Flash second checker
+  - Links: [DOI v2 Erratum](https://doi.org/10.5281/zenodo.24745865) · [Concept DOI](https://doi.org/10.5281/zenodo.23534346) · [VSX](https://vsx.aavso.org/)
+- **Combinatorics (Lean 4)**: Strict unimodality of extrema statistics on separable permutations (CKZ Conjectures 1–3): 5,570 lines of Lean 4, 0 `sorry`.
+  - Weak forms proved independently prior to deposit (`trureturing`; C. Davis, 2026-11-21). v1 archived; v2 revision (sole author line, independent Lean/`nanoda` check, DAM 355 PDF collation) pending prior to journal submission.
+  - Check: Lean 4 kernel (`0 sorry`); independent `nanoda` replay pending
+  - Links: [Concept DOI](https://doi.org/10.5281/zenodo.24607138)
 
 ## Since beaten
+
+- **Constant-weight codes** (4 entries): A(26,8,11) ≥ 2044, A(27,8,9) ≥ 1044, A(27,8,11) ≥ 2422 and A(28,10,14) ≥ 817. Each was accepted in Brouwer's table in October 2026 before being superseded between 2026-11-22 and 2026-12-02.
+  - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
+  - Links: [Concept DOI](https://doi.org/10.5281/zenodo.23570164) · [Brouwer table](https://aeb.win.tue.nl/codes/Andw.html)
+- **Spherical codes** (4 entries): Four entries accepted in October 2026 — (11,82), (12,66), (12,92) and (14,80) — were subsequently superseded in `spherical-codes.org` (verified 2026-12-02).
+  - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
+  - Links: [DOI](https://doi.org/10.5281/zenodo.23776897) · [spherical-codes.org](https://spherical-codes.org/)
+- **Maximal determinants (`detmax-89`)**: Explicit 89×89 ±1 matrix achieving `|det| = 222 × 22^43 × 2^88` (above Orrick-Solomon 2003 value `220`, exact Bareiss verified & RFC 3161/OTS timestamped). Superseded prior to publication by external Nov 2026 witness `mizopl/hadamard-maxdet/matrices/we_star_2026/n089.txt` verified at `226 × 22^43 × 2^88` on 2026-12-02; record claim withdrawn.
+  - Check: exact Bareiss + modular residues verification (2026-12-02)
+  - Links: [External witness](https://github.com/mizopl/hadamard-maxdet)
 
 - **Constant-weight codes** (2 entries): A(22,6,10) ≥ 2184 (now 2186, Milshtein, table code Mi) and A(30,10,13) ≥ 940 (now 941, Boisclair, table code Bo).
   - Each was accepted in Brouwer's table (read 2026-11-17) before being superseded.
@@ -134,6 +144,11 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Links: [Cohn table](https://cohn.mit.edu/kissing-numbers)
 
 ## Not published yet
+
+- **Astronomy (Gaia DR4)**: Pre-release blind analysis protocol (v1) published on Zenodo on 2026-12-02 at 10:07:49 UTC (11:07:49 CET, 52 min prior to ESA Gaia DR4 archive opening at 12:00 CET) with `SHA256SUMS.txt` covering GaiaDR4-ManifoldAE, ESA catalogue audits, and 3 sealed physics tests. Zero DR4 results claimed in v1.
+  - Status: preregistered prior to data release
+  - Check: Zenodo third-party UTC timestamp + SHA-256 manifest
+  - Links: [DOI v1](https://doi.org/10.5281/zenodo.24745092) · [Concept DOI](https://doi.org/10.5281/zenodo.24745091)
 
 - **Exoplanets (TESS)**: Independent re-analysis of five signals from the eumemic exoplanet catalogue, and two blind recoveries (TIC 370612437, HIP 114417).
   - The origin of these signals is unresolved and needs ground-based photometry.
