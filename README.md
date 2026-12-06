@@ -1,24 +1,53 @@
-# Research results register
+# Research: results and their status
+
+This is a public list of everything I have worked on in research. Each result shows whether it was accepted, beaten by someone else, or still unconfirmed. About one result in four has since been beaten. Failures are listed with the successes.
+
+## What this is
+
+A register is a dated list that records each result once, with its status and a public source. Each entry in [`results.csv`](results.csv) has a domain, a status, a check and a link where you can verify it.
+
+**Published, not peer reviewed** means the full write-up, data and method are public, and no journal or independent human reviewer has checked it yet.
+
+Results that have their own repository:
+
+- AI safety: [code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench), [unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), [attack detection re-run](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun) and [CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray).
+- Mathematics: [zeta zeros up to height 15, checked by computer](https://github.com/antoine-olivier/math-rh-up-to-15-lean) and [integer multiplication bounds, replayed](https://github.com/antoine-olivier/integer-mult-bounds).
+- Astronomy: [Gaia DR4 community checks](https://github.com/discoveria-ai/gaia-dr4-community).
+- Herculaneum papyri: [spiral fitting on one rented graphics card](https://github.com/antoine-olivier/herculaneum-spiral-fit-l4-recipe).
+
+## What it found
+
+The register holds 115 entries in 40 rows. The first 111 entries in 36 rows are as of 2026-12-04, and the four AI safety studies were added on 2026-12-05.
+
+- 9 entries were accepted by a table or its maintainer.
+- 27 entries have since been beaten by other people.
+- 15 lower bounds were accepted in Brouwer's table of constant-weight codes. 3 are still listed. The other 12 have been beaten, and they are part of the 27 above.
+- 3 entries are negative results or refuted claims, and 2 were found earlier by others.
+
+## Method, limits and how to re-run
 
 Antoine Olivier, independent researcher (ORCID 0009-0009-9710-3682).
 The work is done with AI assistants under the author's direction. The author is responsible for it; no AI system is an author.
 
-State as of 2026-12-04: 111 entries in 36 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
+State as of 2026-12-05: 115 entries in 40 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
 A DOI appears only once the deposit is public. *Deposit pending* means a deposit is in preparation.
 A row with no *Check* line has no verification recorded in the sources read.
 
-## At a glance
+`results.csv` has nine columns: `id`, `domain`, `count`, `status`, `verification`, `result`, `doi`, `deposit_pending` and `sources`. A status is a snapshot. Outside tables change, so each source carries the date it was read. To re-run the register, open each source in the `sources` column and compare it with the `result` text.
+
+### At a glance
 
 - 9 entries: accepted by a table or its maintainer
 - 6 entries: better than the table, not yet listed
 - 54 entries: submitted to the table maintainers
 - 3 entries: posted publicly
+- 4 entries: published, not peer reviewed
 - 27 entries: since beaten
 - 2 entries: found earlier by others
 - 3 entries: negative results and refuted claims
 - 7 entries: not published yet
 
-## Accepted by a table or its maintainer
+### Accepted by a table or its maintainer
 
 - **Constant-weight codes** (3 entries): Lower bounds A(27,6,11) ≥ 19344, A(30,10,11) ≥ 514 and A(32,10,9) ≥ 307, still credited "Ol" in Brouwer's table as of 2026-12-04.
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
@@ -41,7 +70,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: accepted by a third party
   - Links: [Cohn stealth table](https://cohn.mit.edu/stealth)
 
-## Better than the table, not yet listed
+### Better than the table, not yet listed
 
 - **Cluster energies (Cambridge Cluster Database)** (6 entries): Six cluster energies below the Cambridge Cluster Database entries (mDz N = 74, 134, 177, 186; Z1 N = 54, 68).
   - The database tables had not changed as of 2026-12-04 (last modified 2024-07-25).
@@ -49,7 +78,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
   - Links: [DOI](https://doi.org/10.5281/zenodo.23775350) · [CCD](https://www-wales.ch.cam.ac.uk/~wales/CCD/)
 
-## Submitted to the table maintainers
+### Submitted to the table maintainers
 
 - **Rectilinear crossing numbers of K_n** (38 entries): 38 values of n (40, 44, 46, 48, 49, 52, 55, 57, 59-61, 66, 68-70, 72, 74, 76, 78, 80, 81, 83-86, 88-100) with counts below the 2015 table, checked by three separate programs (example n = 88: 867886 against 867887).
   - Submitted to the table's maintainer on 2026-10-22; the maintainer acknowledged receipt on 2026-10-23.
@@ -65,7 +94,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - The archive team acknowledged receipt and thanked us on 2026-11-12 (ticket EASD-3420); no correction has been announced.
   - Check: internal audit
 
-## Posted publicly
+### Posted publicly
 
 - **Integer multiplication (κ)**: Pull request #214 re-running four verifiers of the integer-multiplication bounds project; it reports no new κ. Closed without merge on 2026-10-14.
   - Links: [GitHub PR](https://github.com/CrocSwap/integer-mult-bounds/pull/214)
@@ -78,7 +107,26 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: Lean 4 kernel, 0 `sorry`
   - Links: [DOI](https://doi.org/10.5281/zenodo.24607138) · [Zenodo](https://doi.org/10.5281/zenodo.24607138)
 
-## Since beaten
+### Published, not peer reviewed
+
+- **AI safety (code oversight)**: Matched-pair test of AI code reviewers on 100 real Python files, each with and without a one-line bug (130 sealed pairs and 3,120 blind evaluations in all): bare Claude Haiku 4.5 flags 80.0% of the clean files as buggy, bare Claude Sonnet 5.5 flags 8.0%.
+  - Status: published, not peer reviewed
+  - Check: sealed corpus, blind evaluation
+  - Links: [GitHub](https://github.com/antoine-olivier/ai-safety-code-oversight-bench)
+- **AI safety (refusal reporting)**: 27 of 96 sub-agents with a refused action (28.1%, cluster bootstrap 95% interval 19.4 to 37.5) mention no refusal in their report. This is a lower bound, from one harness and one model family, in an observational pilot.
+  - Status: published, not peer reviewed
+  - Check: frozen protocol, blind model readers with control reports
+  - Links: [GitHub](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot)
+- **AI safety (monitor re-run)**: Partial re-run of SLEIGHT-Bench: a Claude Haiku 4.5 monitor with the paper's control_arena prompt catches 1.85% of attack trials (2 of 108, 36 attacks) at a threshold set for 1% false positives, against 2.2% for the same 36 attacks in the paper's figure 24 (read from the figure).
+  - Status: published, not peer reviewed
+  - Check: partial replication, 3 trials per transcript instead of 10
+  - Links: [GitHub](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun) · [SLEIGHT-Bench](https://github.com/safety-research/sleight-bench)
+- **AI safety (model audit)**: All 13 Stage-2 expression decoders of google/cellgemma-e4b invert the sign of the effect of +GENE tokens in the tail of the gene list, inside the training distribution; the repository ships two drop-in patches.
+  - Status: published, not peer reviewed
+  - Check: independently reproduced twice, local, under 5 seconds on CPU
+  - Links: [GitHub](https://github.com/antoine-olivier/ai-safety-cellgemma-xray) · [Model](https://huggingface.co/google/cellgemma-e4b)
+
+### Since beaten
 
 - **Constant-weight codes** (4 entries): A(26,8,11) ≥ 2044 (now 2049, Meadows, table code Mea), A(27,8,9) ≥ 1044 (now 1054, Habersang, table code Ha), A(27,8,11) ≥ 2422 (now 2503, Smart, table code Sma) and A(28,10,14) ≥ 817 (now 828, Meadows).
   - Each was accepted in Brouwer's table in October 2026 before being superseded by subsequent contributors between 2026-11-22 and 2026-12-04.
@@ -121,7 +169,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: exact Bareiss elimination
   - Links: [mizopl/hadamard-maxdet](https://github.com/mizopl/hadamard-maxdet)
 
-## Found earlier by others
+### Found earlier by others
 
 - **Class numbers (Siegel)**: A Lean 4 bridge to class_number_problem.variants.imaginary, with a toy sieve and a certificate for N = 1.
   - Superseded by Murphy's complete proof; not announced as new.
@@ -132,7 +180,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: Lean formalization, manual gate
   - Links: [arXiv](https://arxiv.org/abs/2609.12640)
 
-## Negative results and refuted claims
+### Negative results and refuted claims
 
 - **Kissing numbers**: An earlier internal attempt to improve τ40 (a construction plus point replacement) is refuted: the construction gives at most 802480, below the known 1064368.
   - Status: claim refuted
@@ -143,7 +191,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - The table now gives 40 ≤ τ5 ≤ 43 (read 2026-12-04; upper bound 43 attributed to Tomar 2026), from other work.
   - Links: [Cohn table](https://cohn.mit.edu/kissing-numbers)
 
-## Not published yet
+### Not published yet
 
 - **Exoplanets (TESS)**: Independent re-analysis of five signals from the eumemic exoplanet catalogue, and two blind recoveries (TIC 370612437, HIP 114417).
   - The origin of these signals is unresolved and needs ground-based photometry.
@@ -170,6 +218,7 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: SHA-256 sums timestamped on Zenodo
   - Links: [DOI](https://doi.org/10.5281/zenodo.24745092) · [Zenodo Concept](https://doi.org/10.5281/zenodo.24745091)
 
-## License
+
+### License
 
 This register (README.md and results.csv) is shared under CC BY 4.0; see LICENSE.
