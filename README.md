@@ -10,14 +10,15 @@ A register is a dated list that records each result once, with its status and a 
 
 Results that have their own repository:
 
-- AI safety: [code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench), [unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), [attack detection re-run](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun) and [CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray).
+- AI safety & evaluations: [exfiltration firewall + Inspect/ControlArena](https://github.com/antoine-olivier/smuggle-graph), [code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench), [unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), [attack detection re-run](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun), [CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray), [zerofloat-bench](https://github.com/antoine-olivier/zerofloat-bench) and [verify-receipts](https://github.com/antoine-olivier/verify-receipts).
+- Upstream pull requests: [UK AISI ControlArena #1024](https://github.com/UKGovernmentBEIS/control-arena/pull/1024), [DeepMind Formal Conjectures #9986](https://github.com/google-deepmind/formal-conjectures/pull/9986) and [DeepMind AlphaEvolve #39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39).
 - Mathematics: [zeta zeros up to height 15, checked by computer](https://github.com/antoine-olivier/math-rh-up-to-15-lean) and [integer multiplication bounds, replayed](https://github.com/antoine-olivier/integer-mult-bounds).
-- Astronomy: [Gaia DR4 community checks](https://github.com/discoveria-ai/gaia-dr4-community).
+- Astronomy & Earth sciences: [Gaia DR4 community checks](https://github.com/discoveria-ai/gaia-dr4-community) and [Double Fault California](https://github.com/antoine-olivier/double-fault-california).
 - Herculaneum papyri: [spiral fitting on one rented graphics card](https://github.com/antoine-olivier/herculaneum-spiral-fit-l4-recipe).
 
 ## What it found
 
-The register holds 115 entries in 40 rows. The first 111 entries in 36 rows are as of 2026-12-04, and the four AI safety studies were added on 2026-12-05.
+The register holds 123 entries in 48 rows. The first 111 entries in 36 rows are as of 2026-12-04, four AI safety studies were added on 2026-12-05, and eight published audits, benchmarks, tools, and upstream pull requests were added on 2026-12-10.
 
 - 9 entries were accepted by a table or its maintainer.
 - 27 entries have since been beaten by other people.
@@ -29,7 +30,7 @@ The register holds 115 entries in 40 rows. The first 111 entries in 36 rows are 
 Antoine Olivier, independent researcher (ORCID 0009-0009-9710-3682).
 The work is done with AI assistants under the author's direction. The author is responsible for it; no AI system is an author.
 
-State as of 2026-12-05: 115 entries in 40 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
+State as of 2026-12-10: 123 entries in 48 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
 A DOI appears only once the deposit is public. *Deposit pending* means a deposit is in preparation.
 A row with no *Check* line has no verification recorded in the sources read.
 
@@ -39,9 +40,9 @@ A row with no *Check* line has no verification recorded in the sources read.
 
 - 9 entries: accepted by a table or its maintainer
 - 6 entries: better than the table, not yet listed
-- 54 entries: submitted to the table maintainers
+- 57 entries: submitted to maintainers or upstream repositories
 - 3 entries: posted publicly
-- 4 entries: published, not peer reviewed
+- 9 entries: published, not peer reviewed
 - 27 entries: since beaten
 - 2 entries: found earlier by others
 - 3 entries: negative results and refuted claims
@@ -78,7 +79,20 @@ A row with no *Check* line has no verification recorded in the sources read.
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
   - Links: [DOI](https://doi.org/10.5281/zenodo.23775350) · [CCD](https://www-wales.ch.cam.ac.uk/~wales/CCD/)
 
-### Submitted to the table maintainers
+### Submitted to maintainers or upstream repositories
+
+- **AI safety (ControlArena timeout fix)**: Upstream pull request adding 60-second timeouts across all 12 BashArena side-task sandbox exec calls and detaching background listener stdio; all 5 upstream CI checks pass (asyncio, trio, docs, long-running).
+  - Status: open pull request (fixes #1018)
+  - Check: 13 asyncio + 8 trio tests, ruff/pyright clean, 5/5 upstream CI
+  - Links: [GitHub PR #1024](https://github.com/UKGovernmentBEIS/control-arena/pull/1024)
+- **Formal verification (DeepMind Formal Conjectures)**: Upstream Lean 4 pull request adding `0 ∉ A` to `Erdos429.erdos_429` to close a positive-integer specification loophole, with audit of the linked `plby/lean-proofs` witness (0 sorry/axioms).
+  - Status: open pull request (fixes #9959)
+  - Check: `lake --wfail build` (8,988 jobs, 0 warnings), Google CLA and `check-changes` passing
+  - Links: [GitHub PR #9986](https://github.com/google-deepmind/formal-conjectures/pull/9986)
+- **AI evaluation (DeepMind AlphaEvolve verifiers)**: Upstream pull request fixing 5 numerical soundness defects across 6 notebooks (Problems 10, 14, 16, 19, 20, 21, 25) with 11 passing differential regression tests.
+  - Status: open pull request
+  - Check: 11/11 differential tests passing vs 5 failed upstream
+  - Links: [GitHub PR #39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39)
 
 - **Rectilinear crossing numbers of K_n** (38 entries): 38 values of n (40, 44, 46, 48, 49, 52, 55, 57, 59-61, 66, 68-70, 72, 74, 76, 78, 80, 81, 83-86, 88-100) with counts below the 2015 table, checked by three separate programs (example n = 88: 867886 against 867887).
   - Submitted to the table's maintainer on 2026-10-22; the maintainer acknowledged receipt on 2026-10-23.
@@ -109,6 +123,26 @@ A row with no *Check* line has no verification recorded in the sources read.
 
 ### Published, not peer reviewed
 
+- **AI safety (exfiltration firewall + Inspect/ControlArena)**: Causal handle-provenance firewall packaged as a native UK AISI Inspect AI task and ControlArena monitor (4 archived `.eval` runs, 36/36 pytest, CI passing): blocks 60/60 attacks while passing 60/60 benign tasks (0.092 ms p95; 0.258 ms in Inspect), versus 0/50 for a Claude Haiku 4.5 trajectory monitor at 0% false alarms.
+  - Status: published, not peer reviewed
+  - Check: 240 sealed cases, 894 live API calls, 4 `.eval` archives, 36/36 pytest
+  - Links: [GitHub](https://github.com/antoine-olivier/smuggle-graph)
+- **AI evaluation (HARDMath2 full audit)**: Item-by-item audit of all 211 problems in NeurIPS 2025 HARDMath2 confirming 32 reference-key errors among 189 judged items (16.9%, 95% CI 11.9% to 23.1%), backed by 91 standalone Python verification scripts exiting 0.
+  - Status: published, not peer reviewed
+  - Check: 91/91 standalone scripts, dual-engine symbolic/numerical verification
+  - Links: [Zenodo DOI](https://doi.org/10.5281/zenodo.24975631)
+- **Verification engineering (verify-receipts)**: Open verify-receipts/v2 specification with dual Node and Python verifiers plus a sorry-free Lean 4.36.0 Merkle model (80/80 test vectors, 10,000 differential mutants with 0 divergences).
+  - Status: published, not peer reviewed
+  - Check: dual implementation + Lean 4.36.0 kernel (0 `sorry`) + 10,000 mutants
+  - Links: [GitHub](https://github.com/antoine-olivier/verify-receipts)
+- **AI evaluation (zerofloat-bench)**: 10 seed-parameterized constructive mathematics families with dual exact integer/rational verifiers (zero floating-point arithmetic), 5,000 fuzz tests, and 190/190 reward-hacking attacks blocked.
+  - Status: published, not peer reviewed
+  - Check: dual exact stdlib verifiers, 5,000 fuzz tests, 190/190 red-team rejections
+  - Links: [GitHub](https://github.com/antoine-olivier/zerofloat-bench)
+- **Earth sciences (Double Fault California)**: Preprint v2.1.0 auditing quake-fire FAIR Plan exposure, HayWired telecom demand-surge collapse, and LODES7 commute isolation, with standalone ZIP explorer and 13/13 SHA-256 cold-box verifier.
+  - Status: published, not peer reviewed
+  - Check: 13/13 SHA-256 cold-box verifier and 5 self-tests
+  - Links: [GitHub](https://github.com/antoine-olivier/double-fault-california)
 - **AI safety (code oversight)**: Matched-pair test of AI code reviewers on 100 real Python files, each with and without a one-line bug (130 sealed pairs and 3,120 blind evaluations in all): bare Claude Haiku 4.5 flags 80.0% of the clean files as buggy, bare Claude Sonnet 5.5 flags 8.0%.
   - Status: published, not peer reviewed
   - Check: sealed corpus, blind evaluation
@@ -154,7 +188,7 @@ A row with no *Check* line has no verification recorded in the sources read.
 - **Spherical codes**: Entry (14,76) 0.189882980940 (maximum cosine) was still credited "Antoine Olivier, 2026" in the spherical-codes table as of 2026-12-02, but is now beaten (0.189882883452) and the table no longer credits "Antoine Olivier" at all (read 2026-12-04).
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
   - Links: [DOI](https://doi.org/10.5281/zenodo.23776897) · [spherical-codes.org](https://spherical-codes.org/)
-- **Spherical codes** (4 entries): Four entries accepted in October 2026 — (11,82) 0.263018342364, (12,66) 0.214718112242, (12,92) 0.258276397340, and (14,80) 0.195566522972 — were subsequently superseded in spherical-codes.org (verified 2026-12-04): the table now gives (11,82) 0.262992549988, (12,66) 0.214711386604, (12,92) 0.257807677645, and (14,80) is no longer listed.
+- **Spherical codes** (4 entries): Four entries accepted in October 2026 ((11,82) 0.263018342364, (12,66) 0.214718112242, (12,92) 0.258276397340, and (14,80) 0.195566522972) were subsequently superseded in spherical-codes.org (verified 2026-12-04): the table now gives (11,82) 0.262992549988, (12,66) 0.214711386604, (12,92) 0.257807677645, and (14,80) is no longer listed.
   - Check: second checker written by DeepSeek V4.1 Flash (29 October 2026), with negative controls
   - Links: [DOI](https://doi.org/10.5281/zenodo.23776897) · [spherical-codes.org](https://spherical-codes.org/)
 - **Spherical codes**: Entry (13,72) 0.205422579377 was accepted in the spherical-codes table, then superseded by A. Jay's 2026 entry (0.205420952116); the table now gives 0.205002561847 (read 2026-12-04).
