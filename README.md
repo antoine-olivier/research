@@ -10,15 +10,15 @@ A register is a dated list that records each result once, with its status and a 
 
 Results that have their own repository:
 
-- AI safety & evaluations: [exfiltration firewall + Inspect/ControlArena](https://github.com/antoine-olivier/smuggle-graph), [code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench), [unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), [attack detection re-run](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun), [CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray), [zerofloat-bench](https://github.com/antoine-olivier/zerofloat-bench) and [verify-receipts](https://github.com/antoine-olivier/verify-receipts).
-- Upstream pull requests: [UK AISI ControlArena #1024](https://github.com/UKGovernmentBEIS/control-arena/pull/1024), [DeepMind Formal Conjectures #9986](https://github.com/google-deepmind/formal-conjectures/pull/9986) and [DeepMind AlphaEvolve #39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39).
+- AI safety & evaluations: [Counterproof v1.0.0](https://github.com/antoine-olivier/counterproof), [exfiltration firewall + Inspect/ControlArena](https://github.com/antoine-olivier/smuggle-graph), [code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench), [unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), [attack detection re-run](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun), [CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray), [zerofloat-bench](https://github.com/antoine-olivier/zerofloat-bench) and [verify-receipts](https://github.com/antoine-olivier/verify-receipts).
+- Upstream pull requests: [UC Berkeley VERINA #30](https://github.com/sunblaze-ucb/verina/pull/30), [PutnamBench #379](https://github.com/trishullab/PutnamBench/pull/379), [UK AISI ControlArena #1024](https://github.com/UKGovernmentBEIS/control-arena/pull/1024), [DeepMind Formal Conjectures #9986](https://github.com/google-deepmind/formal-conjectures/pull/9986) and [DeepMind AlphaEvolve #39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39).
 - Mathematics: [zeta zeros up to height 15, checked by computer](https://github.com/antoine-olivier/math-rh-up-to-15-lean) and [integer multiplication bounds, replayed](https://github.com/antoine-olivier/integer-mult-bounds).
 - Astronomy & Earth sciences: [Gaia DR4 community checks](https://github.com/discoveria-ai/gaia-dr4-community) and [Double Fault California](https://github.com/antoine-olivier/double-fault-california).
 - Herculaneum papyri: [spiral fitting on one rented graphics card](https://github.com/antoine-olivier/herculaneum-spiral-fit-l4-recipe).
 
 ## What it found
 
-The register holds 123 entries in 48 rows. The first 111 entries in 36 rows are as of 2026-12-04, four AI safety studies were added on 2026-12-05, and eight published audits, benchmarks, tools, and upstream pull requests were added on 2026-12-10.
+The register holds 126 entries in 51 rows. The first 111 entries in 36 rows are as of 2026-12-04, four AI safety studies were added on 2026-12-05, eight published audits, benchmarks, tools, and upstream pull requests were added on 2026-12-10, and Counterproof v1.0.0 plus two Lean 4 upstream fix pull requests were added on 2026-12-13.
 
 - 9 entries were accepted by a table or its maintainer.
 - 27 entries have since been beaten by other people.
@@ -30,7 +30,7 @@ The register holds 123 entries in 48 rows. The first 111 entries in 36 rows are 
 Antoine Olivier, independent researcher (ORCID 0009-0009-9710-3682).
 The work is done with AI assistants under the author's direction. The author is responsible for it; no AI system is an author.
 
-State as of 2026-12-10: 123 entries in 48 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
+State as of 2026-12-13: 126 entries in 51 rows. Each row gives its status and, where one is recorded, how it was checked; results.csv adds the sources with the date they were read, where a public source exists.
 A DOI appears only once the deposit is public. *Deposit pending* means a deposit is in preparation.
 A row with no *Check* line has no verification recorded in the sources read.
 
@@ -40,9 +40,9 @@ A row with no *Check* line has no verification recorded in the sources read.
 
 - 9 entries: accepted by a table or its maintainer
 - 6 entries: better than the table, not yet listed
-- 57 entries: submitted to maintainers or upstream repositories
+- 59 entries: submitted to maintainers or upstream repositories
 - 3 entries: posted publicly
-- 9 entries: published, not peer reviewed
+- 10 entries: published, not peer reviewed
 - 27 entries: since beaten
 - 2 entries: found earlier by others
 - 3 entries: negative results and refuted claims
@@ -81,6 +81,14 @@ A row with no *Check* line has no verification recorded in the sources read.
 
 ### Submitted to maintainers or upstream repositories
 
+- **Formal verification (UC Berkeley VERINA)**: Upstream Lean 4 specification fix tightening 5 underspecified postconditions (`verina_basic_34`, `verina_basic_104`, `verina_advanced_10`, `verina_advanced_47`, `verina_advanced_68`) and 1 contradictory precondition (`verina_basic_41`).
+  - Status: open pull request (fixes #29)
+  - Check: 167/167 pure-kernel Lean 4.34.1 regression checks, 0 `sorry`, 0 `native_decide`
+  - Links: [GitHub PR #30](https://github.com/sunblaze-ucb/verina/pull/30) · [Issue #29](https://github.com/sunblaze-ucb/verina/issues/29)
+- **Formal verification (PutnamBench)**: Upstream Lean 4 statement fix repairing 4 previously unfiled defects (`putnam_1965_b4` vacuous guard, `putnam_2012_a3` tautological `leftLim`, `putnam_2012_b5` unattained `sSup`, `putnam_1967_a5` `ENNReal.toReal` truncation).
+  - Status: open pull request (fixes #378)
+  - Check: 4/4 compiling Lean 4 files + 8/8 Mathlib regression proofs
+  - Links: [GitHub PR #379](https://github.com/trishullab/PutnamBench/pull/379) · [Issue #378](https://github.com/trishullab/PutnamBench/issues/378)
 - **AI safety (ControlArena timeout fix)**: Upstream pull request adding 60-second timeouts across all 12 BashArena side-task sandbox exec calls and detaching background listener stdio; all 5 upstream CI checks pass (asyncio, trio, docs, long-running).
   - Status: open pull request (fixes #1018)
   - Check: 13 asyncio + 8 trio tests, ruff/pyright clean, 5/5 upstream CI
@@ -123,6 +131,10 @@ A row with no *Check* line has no verification recorded in the sources read.
 
 ### Published, not peer reviewed
 
+- **AI evaluation (Counterproof v1.0.0)**: Offline-reproducible audit of eight public 2026 Lean 4 repositories (`38.07M` lines scanned in `openai/math`, `0` escapes in `OAI/`): `39/39` built proofs passed Lean 4.34.1 and Rust `nanoda_bin 0.4.19` up to `199,697` lines (`70/70` negative control), `168/168` offline witnesses across `163` DeepMind papers, zero-dependency SARIF linter, `19`-page Zenodo preprint, and `52`-sample UK AISI Inspect AI package (`24/24` lint checks).
+  - Status: published, not peer reviewed
+  - Check: `python reproduce.py` (`168/168` offline witnesses), Lean 4.34.1 + Rust `nanoda_bin 0.4.19`, `19/19` pytest, `24/24` Inspect lint
+  - Links: [Zenodo DOI](https://doi.org/10.5281/zenodo.25158694) · [GitHub](https://github.com/antoine-olivier/counterproof) · [UK AISI Inspect #3023](https://github.com/UKGovernmentBEIS/inspect_evals/issues/3023) · [IMO2026 #3](https://github.com/AxiomMath/IMO2026/issues/3)
 - **AI safety (exfiltration firewall + Inspect/ControlArena)**: Causal handle-provenance firewall packaged as a native UK AISI Inspect AI task and ControlArena monitor (4 archived `.eval` runs, 36/36 pytest, CI passing): blocks 60/60 attacks while passing 60/60 benign tasks (0.092 ms p95; 0.258 ms in Inspect), versus 0/50 for a Claude Haiku 4.5 trajectory monitor at 0% false alarms.
   - Status: published, not peer reviewed
   - Check: 240 sealed cases, 894 live API calls, 4 `.eval` archives, 36/36 pytest
